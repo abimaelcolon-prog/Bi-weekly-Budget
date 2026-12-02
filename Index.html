@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f4f6fa">
+<title>Monthly Paycheck Budget</title>
+<style>
+:root{color-scheme:light;--ink:#172033;--muted:#697386;--line:#e5e9f0;--page:#f4f6fa;--blue:#3157d5;--blue2:#edf1ff;--amber:#fff1c2;--amberline:#f1d16d;--green:#dff5e7;--greenline:#a9dfbb;--shadow:0 9px 26px rgba(23,32,51,.07);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--page);color:var(--ink);-webkit-font-smoothing:antialiased}.app{width:min(100%,640px);margin:auto;padding:0 15px 38px}
+.sticky{position:sticky;top:0;z-index:5;margin:0 -15px 18px;padding:max(13px,env(safe-area-inset-top)) 15px 13px;background:rgba(244,246,250,.97);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:.12em;font-weight:800;color:var(--muted)}h1{font-size:21px;letter-spacing:-.04em;margin:3px 0 0}.month{font-size:11px;font-weight:750;color:#526078;background:white;border:1px solid var(--line);padding:8px 10px;border-radius:99px;white-space:nowrap}
+.overview{background:#fff;border:1px solid var(--line);border-radius:17px;padding:12px 14px;box-shadow:var(--shadow)}.overview-title{font-size:11px;font-weight:800;color:var(--muted);margin-bottom:9px}.overview-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.ov{background:#f5f7fb;border-radius:11px;padding:9px 10px;min-width:0}.ov strong{display:block;font-size:18px;letter-spacing:-.03em;overflow-wrap:anywhere}.ov span{font-size:10px;color:var(--muted);font-weight:750}.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:16px 0 13px}.tab{min-height:46px;border:1px solid var(--line);border-radius:12px;background:#fff;color:#536078;font-size:12px;font-weight:800;padding:7px 4px}.tab.active{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 4px 12px rgba(49,87,213,.2)}.tab small{display:block;font-size:9px;font-weight:650;opacity:.8;margin-top:2px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px;box-shadow:0 4px 16px rgba(23,32,51,.035)}.panel-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:13px}h2{font-size:18px;letter-spacing:-.03em;margin:0}.hint{font-size:11px;color:var(--muted);margin-top:3px}.check-tag{font-size:10px;font-weight:800;background:#f0f3fa;color:#536078;padding:7px 9px;border-radius:99px;white-space:nowrap}
+label{display:block;font-size:11px;color:var(--muted);font-weight:800;margin:0 0 6px 2px}.paybox{display:flex;align-items:center;gap:8px;border:1.5px solid #dce3f0;border-radius:12px;height:51px;padding:0 12px}.paybox:focus-within{border-color:#8298ee;box-shadow:0 0 0 3px rgba(49,87,213,.1)}.dollar{font-size:20px;font-weight:800;color:#66738a}input{font:inherit}#paycheck{width:100%;min-width:0;border:0;outline:0;background:transparent;font-size:22px;font-weight:850;color:var(--ink)}
+.metrics{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:11px}.metric{padding:11px;border-radius:12px;background:#f5f7fb;min-width:0}.metric.rem{background:var(--blue2)}.metric.rem.negative{background:#fff0ef}.metric span{display:block;color:var(--muted);font-size:10px;font-weight:800;margin-bottom:4px}.metric strong{font-size:20px;letter-spacing:-.03em;overflow-wrap:anywhere}.metric.rem strong{color:#2445b5}.metric.rem.negative strong{color:#b42318}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:10px;margin:19px 2px 10px}.section-head h3{font-size:16px;margin:0}.count{font-size:11px;color:var(--muted);font-weight:750;white-space:nowrap}
+.add{border:1px solid var(--line);border-radius:15px;background:#fff;padding:12px}.formgrid{display:grid;grid-template-columns:minmax(0,1fr) 116px;gap:8px}.field input{width:100%;height:46px;border:1px solid #dfe4ed;border-radius:10px;background:#fbfcfe;padding:0 10px;font-size:16px;outline:0;color:var(--ink)}.field input:focus{border-color:#8298ee;box-shadow:0 0 0 3px rgba(49,87,213,.1)}button{font:inherit;cursor:pointer;touch-action:manipulation}.addbtn{width:100%;height:47px;margin-top:10px;border:0;border-radius:11px;background:var(--blue);color:#fff;font-size:14px;font-weight:850}.list{display:grid;gap:9px;margin-top:11px}.bill{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px;border:1px solid var(--line);border-radius:14px;background:#fff;padding:12px;min-width:0}.bill.transferred{background:var(--amber);border-color:var(--amberline)}.bill.paid{background:var(--green);border-color:var(--greenline)}.bname{font-size:14px;font-weight:850;overflow-wrap:anywhere;display:block}.bamount{font-size:13px;color:#536078;font-weight:750;display:block;margin-top:3px}.actions{display:flex;align-items:center;gap:5px}.status{min-width:96px;height:40px;padding:0 8px;border:1px solid #dce2eb;border-radius:10px;background:#f4f6f9;color:#38445a;font-size:11px;font-weight:850}.transferred .status{background:#ffda70;border-color:#edc24d;color:#533a00}.paid .status{background:#b7e8c6;border-color:#8fd3a5;color:#14532d}.del{height:39px;width:32px;border:0;border-radius:9px;background:transparent;color:#8b95a6;font-size:21px}.empty{border:1px dashed #cbd3e0;border-radius:14px;padding:22px 12px;text-align:center;color:var(--muted);font-size:12px;background:#fafbfc}.empty strong{display:block;color:#344057;margin-bottom:4px;font-size:13px}
+.controls{display:grid;gap:9px;margin-top:19px}.reset{min-height:47px;border:1px solid #f0c6c3;border-radius:12px;background:#fff7f6;color:#a12c25;font-size:13px;font-weight:850}.third-toggle{min-height:47px;border:1px solid #cbd5f4;border-radius:12px;background:#f5f7ff;color:#2949b2;font-size:13px;font-weight:850}.footnote{text-align:center;color:var(--muted);font-size:10px;line-height:1.5;margin:9px 5px 0}.toast{position:fixed;bottom:max(17px,env(safe-area-inset-bottom));left:50%;transform:translate(-50%,18px);opacity:0;pointer-events:none;background:#172033;color:white;border-radius:99px;padding:11px 15px;font-size:12px;font-weight:750;transition:.2s;z-index:10;max-width:calc(100% - 30px);text-align:center}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:360px){.app{padding-left:11px;padding-right:11px}.sticky{margin-left:-11px;margin-right:-11px;padding-left:11px;padding-right:11px}.status{min-width:85px;font-size:10px}.bill{padding:10px}.del{width:27px}}
+</style>
+</head>
+<body>
+<main class="app">
+<header class="sticky">
+ <div class="head"><div><div class="eyebrow">Personal finance</div><h1>Monthly Paycheck Budget</h1></div><div class="month" id="monthLabel"></div></div>
+ <section class="overview">
+  <div class="overview-title">MONTHLY OVERVIEW · ACTIVE CHECKS</div>
+  <div class="overview-grid">
+   <div class="ov"><strong id="monthlyIncome">$0.00</strong><span>Combined paycheck income</span></div>
+   <div class="ov"><strong id="monthlyRemainder">$0.00</strong><span>Combined remainder cash</span></div>
+  </div>
+ </section>
+</header>
+<nav class="tabs" aria-label="Paycheck dashboards">
+ <button class="tab active" data-check="one">First Check<small>Beginning of month</small></button>
+ <button class="tab" data-check="two">Second Check<small>Mid / end of month</small></button>
+ <button class="tab" data-check="three" id="thirdTab">＋ Third Check<small>Optional</small></button>
+</nav>
+<section class="panel">
+ <div class="panel-head"><div><h2 id="dashboardTitle">First Paycheck</h2><div class="hint" id="dashboardHint">Bills assigned to your first check</div></div><span class="check-tag" id="checkTag">CHECK 1 OF 2</span></div>
+ <label for="paycheck">BI-WEEKLY PAYCHECK AMOUNT</label>
+ <div class="paybox"><span class="dollar">$</span><input id="paycheck" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0.00"></div>
+ <div class="metrics">
+  <div class="metric"><span>TOTAL PLANNED EXPENSES</span><strong id="totalExpenses">$0.00</strong></div>
+  <div class="metric rem" id="remainderCard"><span>REMAINDER CASH</span><strong id="remainderCash">$0.00</strong></div>
+ </div>
+</section>
+<div class="section-head"><div><h3>Bills for this check</h3><div class="hint">Tap each status to advance it.</div></div><span class="count" id="billCount">0 bills</span></div>
+<form class="add" id="billForm">
+ <div class="formgrid">
+  <div class="field"><label for="billName">BILL NAME</label><input id="billName" type="text" maxlength="60" placeholder="e.g. Electric bill" required></div>
+  <div class="field"><label for="billAmount">AMOUNT ($)</label><input id="billAmount" type="number" inputmode="decimal" min="0.01" step="0.01" placeholder="125.00" required></div>
+ </div>
+ <button class="addbtn" type="submit">＋ Add Bill to This Check</button>
+</form>
+<div class="list" id="billList" aria-live="polite"></div>
+<div class="controls">
+ <button class="third-toggle" id="thirdToggle" type="button">＋ Enable Third Paycheck Dashboard</button>
+ <button class="reset" id="resetBtn" type="button">↻ Start New Cycle for This Check</button>
+</div>
+<p class="footnote">Each paycheck has its own bills and payment statuses. Your changes save automatically in this browser. The optional third check is included in the monthly overview only when enabled.</p>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+(()=>{
+ const KEY="monthlyPaycheckBudget_v2";
+ const $=id=>document.getElementById(id);
+ const fmt=n=>new Intl.NumberFormat("en-US",{style:"currency",currency:"USD"}).format(Number.isFinite(n)?n:0);
+ const makeId=()=>window.crypto?.randomUUID?crypto.randomUUID():`${Date.now()}-${Math.random()}`;
+ const freshCheck=()=>({paycheck:0,bills:[]});
+ let data=load(),active="one",toastTimer;
+ function load(){
+  try{
+   const saved=JSON.parse(localStorage.getItem(KEY));
+   if(saved&&saved.checks){
+    ["one","two","three"].forEach(k=>{if(!saved.checks[k])saved.checks[k]=freshCheck();saved.checks[k].paycheck=Number(saved.checks[k].paycheck)||0;saved.checks[k].bills=Array.isArray(saved.checks[k].bills)?saved.checks[k].bills.map(b=>({id:String(b.id||makeId()),name:String(b.name||"Bill"),amount:Math.max(0,Number(b.amount)||0),status:["pending","transferred","paid"].includes(b.status)?b.status:"pending"})):[]});
+    return {checks:saved.checks,thirdEnabled:!!saved.thirdEnabled};
+   }
+   // Migrate the previous single-dashboard tracker into the first-check dashboard.
+   const old=JSON.parse(localStorage.getItem("biWeeklyBudgetTracker_v1"));
+   if(old&&Array.isArray(old.bills))return {checks:{one:{paycheck:Number(old.paycheck)||0,bills:old.bills.map(b=>({id:String(b.id||makeId()),name:String(b.name||"Bill"),amount:Number(b.amount)||0,status:["pending","transferred","paid"].includes(b.status)?b.status:"pending"}))},two:freshCheck(),three:freshCheck()},thirdEnabled:false};
+  }catch(e){console.warn("Could not load budget data",e)}
+  return {checks:{one:freshCheck(),two:freshCheck(),three:freshCheck()},thirdEnabled:false};
+ }
+ function save(){try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){toast("Could not save. Check browser storage settings.")}}
+ function current(){return data.checks[active]}
+ function toast(msg){$("toast").textContent=msg;$("toast").classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>$("toast").classList.remove("show"),2200)}
+ function checkTotal(c){return c.bills.reduce((s,b)=>s+b.amount,0)}
+ function renderOverview(){
+  const keys=data.thirdEnabled?["one","two","three"]:["one","two"];
+  const income=keys.reduce((s,k)=>s+data.checks[k].paycheck,0);
+  const remaining=keys.reduce((s,k)=>s+data.checks[k].paycheck-checkTotal(data.checks[k]),0);
+  $("monthlyIncome").textContent=fmt(income);$("monthlyRemainder").textContent=fmt(remaining);
+  $("monthlyRemainder").style.color=remaining<0?"#b42318":"#172033";
+  $("monthLabel").textContent=new Date().toLocaleDateString("en-US",{month:"short",year:"numeric"});
+ }
+ function render(){
+  const c=current(),total=checkTotal(c),remainder=c.paycheck-total;
+  $("paycheck").value=c.paycheck?String(c.paycheck):"";
+  $("totalExpenses").textContent=fmt(total);$("remainderCash").textContent=fmt(remainder);
+  $("remainderCard").classList.toggle("negative",remainder<0);
+  $("billCount").textContent=`${c.bills.length} ${c.bills.length===1?"bill":"bills"}`;
+  const names={one:["First Paycheck","Bills assigned to your first check","CHECK 1 OF 2"],two:["Second Paycheck","Bills assigned to your second check","CHECK 2 OF 2"],three:["Third Paycheck","Optional extra paycheck for a three-check month","EXTRA CHECK"]};
+  $("dashboardTitle").textContent=names[active][0];$("dashboardHint").textContent=names[active][1];$("checkTag").textContent=names[active][2];
+  document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("active",t.dataset.check===active));
+  $("thirdTab").hidden=!data.thirdEnabled;
+  $("thirdToggle").textContent=data.thirdEnabled?"✓ Third Paycheck Dashboard Enabled · Hide":"＋ Enable Third Paycheck Dashboard";
+  $("thirdToggle").style.display=active==="three"?"none":"block";
+  if(!c.bills.length){$("billList").innerHTML='<div class="empty"><strong>No bills assigned to this check yet</strong>Add the bills you plan to pay from this paycheck.</div>'}
+  else{
+   $("billList").innerHTML="";
+   c.bills.forEach(b=>{
+    const row=document.createElement("article");row.className="bill "+(b.status==="transferred"?"transferred":b.status==="paid"?"paid":"");
+    const info=document.createElement("div"),name=document.createElement("span"),amount=document.createElement("span");
+    name.className="bname";name.textContent=b.name;amount.className="bamount";amount.textContent=fmt(b.amount);info.append(name,amount);
+    const actions=document.createElement("div");actions.className="actions";
+    const status=document.createElement("button");status.className="status";status.type="button";status.textContent=b.status==="pending"?"Pending":b.status==="transferred"?"Transferred":"Paid";status.setAttribute("aria-label",`${b.name}: ${status.textContent}. Tap to change status.`);
+    status.addEventListener("click",()=>{b.status=b.status==="pending"?"transferred":b.status==="transferred"?"paid":"pending";save();render()});
+    const del=document.createElement("button");del.className="del";del.type="button";del.textContent="×";del.setAttribute("aria-label",`Delete ${b.name}`);del.addEventListener("click",()=>{if(confirm(`Delete "${b.name}" from this paycheck?`)){c.bills=c.bills.filter(x=>x.id!==b.id);save();render();toast("Bill deleted")}});
+    actions.append(status,del);row.append(info,actions);$("billList").append(row);
+   });
+  }
+  renderOverview();
+ }
+ function selectCheck(k){if(k==="three"&&!data.thirdEnabled)return;active=k;render()}
+ document.querySelectorAll(".tab").forEach(t=>t.addEventListener("click",()=>selectCheck(t.dataset.check)));
+ $("paycheck").addEventListener("input",()=>{current().paycheck=Math.max(0,Number($("paycheck").value)||0);save();const c=current(),r=c.paycheck-checkTotal(c);$("remainderCash").textContent=fmt(r);$("remainderCard").classList.toggle("negative",r<0);renderOverview()});
+ $("billForm").addEventListener("submit",e=>{e.preventDefault();const name=$("billName").value.trim(),amount=Number($("billAmount").value);if(!name)return;if(!Number.isFinite(amount)||amount<=0){toast("Enter an amount greater than $0.");$("billAmount").focus();return}current().bills.push({id:makeId(),name,amount:Math.round(amount*100)/100,status:"pending"});save();render();$("billForm").reset();$("billName").focus();toast("Bill added to this check")});
+ $("thirdToggle").addEventListener("click",()=>{data.thirdEnabled=!data.thirdEnabled;if(data.thirdEnabled)active="three";else if(active==="three")active="one";save();render();toast(data.thirdEnabled?"Third paycheck dashboard enabled":"Third paycheck dashboard hidden")});
+ $("resetBtn").addEventListener("click",()=>{
+  const label=active==="one"?"First paycheck":active==="two"?"Second paycheck":"Third paycheck";
+  if(!confirm(`Start a new cycle for the ${label.toLowerCase()}?\n\nThe bill names and amounts on this dashboard will stay, but all its statuses will reset to Pending.`))return;
+  const entry=prompt("Enter the new paycheck amount (leave blank for $0):","");
+  if(entry===null)return;
+  const cleaned=entry.trim().replace(/[$,]/g,""),amount=cleaned===""?0:Number(cleaned);
+  if(!Number.isFinite(amount)||amount<0){alert("Please enter a valid amount. Nothing was changed.");return}
+  const c=current();c.paycheck=Math.round(amount*100)/100;c.bills=c.bills.map(b=>({...b,status:"pending"}));save();render();toast("This paycheck dashboard was reset");
+ });
+ render();
+})();
+</script>
+</body>
+</html>
